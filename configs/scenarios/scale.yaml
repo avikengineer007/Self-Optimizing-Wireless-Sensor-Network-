@@ -1,0 +1,17 @@
+# Scale scenario overrides (25, 50, 100 nodes)
+scales:
+  - name: static_25
+    num_nodes: 25
+    area_width_m: 120.0
+    area_height_m: 120.0
+    sink_pos: [60.0, 60.0]
+  - name: scale_50
+    num_nodes: 50
+    area_width_m: 160.0
+    area_height_m: 160.0
+    sink_pos: [80.0, 80.0]
+  - name: scale_100
+    num_nodes: 100
+    area_width_m: 200.0
+    area_height_m: 200.0
+    sink_pos: [100.0, 100.0]

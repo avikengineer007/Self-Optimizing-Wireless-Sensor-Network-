@@ -1,0 +1,4 @@
+# Tuning seeds (strictly disjoint from evaluation seeds 1000..1029)
+seed_start: 1
+num_seeds: 15
+sim_duration_s: 60.0

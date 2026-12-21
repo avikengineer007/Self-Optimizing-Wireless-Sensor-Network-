@@ -1,0 +1,80 @@
+seed: 42
+sim_duration_s: 300.0
+area_width_m: 150.0
+area_height_m: 150.0
+num_nodes: 25
+sink_pos: [75.0, 75.0]
+traffic_interval_s: 2.0
+data_packet_bits: 1024
+ctrl_packet_bits: 256
+ack_packet_bits: 128
+bitrate_bps: 250000.0
+
+channel:
+  tx_power_dbm: 0.0
+  d0_m: 1.0
+  pl_d0_db: 40.0
+  path_loss_exponent: 3.0
+  shadowing_std_db: 3.0
+  fading_ar_coeff: 0.8
+  fading_std_db: 2.0
+  noise_floor_dbm: -100.0
+  ge_p_gb: 0.02
+  ge_p_bg: 0.25
+  ge_bad_loss_prob: 0.85
+
+energy:
+  initial_energy_j: 2.0
+  e_elec_j_per_bit: 50.0e-9
+  eps_fs_j_per_bit_m2: 10.0e-12
+  eps_mp_j_per_bit_m4: 0.0013e-12
+  p_idle_w: 0.001
+  p_sleep_w: 1.0e-6
+
+mac:
+  max_queue_size: 32
+  max_retries: 3
+  max_cca_backoffs: 4
+  slot_time_s: 0.00032
+  cw_min: 4
+  cw_max: 32
+  ack_timeout_s: 0.003
+  cca_threshold_dbm: -85.0
+
+link_estimator:
+  ewma_alpha: 0.25
+  window_size: 10
+  min_prr: 0.05
+  confidence_n0: 5.0
+  staleness_tau_s: 30.0
+
+neighbor:
+  trickle_i_min_s: 2.0
+  trickle_i_max_s: 32.0
+  gradient_metric: "hop"   # "hop" or "etx"
+
+routing:
+  strategy: "cooperative"  # direct, min_hop, etx, random_relay, cooperative
+  coop_prr_threshold: 0.75
+  weights:
+    link_quality: 0.40
+    residual_energy: 0.25
+    queue_load: 0.15
+    progress: 0.20
+  relay_backoff_max_s: 0.0025
+  relay_jitter_max_s: 0.0002
+  hysteresis_margin: 0.08
+  min_hold_time_s: 10.0
+  enable_energy_term: true
+  enable_cooperation: true
+
+optimization:
+  mode: "rule_based"       # none, rule_based, bandit
+  window_s: 20.0
+  pdr_target: 0.90
+  energy_imbalance_threshold: 0.25
+  weight_step: 0.05
+  threshold_step: 0.04
+  bandit_alpha: 0.5
+  bandit_lambda_e: 0.3
+  bandit_lambda_d: 0.2

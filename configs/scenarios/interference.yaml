@@ -1,0 +1,11 @@
+num_nodes: 25
+area_width_m: 120.0
+area_height_m: 120.0
+sink_pos: [60.0, 60.0]
+interference_bursts:
+  - start_s: 25.0
+    end_s: 45.0
+    x: 60.0
+    y: 60.0
+    radius_m: 50.0
+    power_dbm: -75.0

@@ -1,0 +1,5 @@
+num_nodes: 25
+area_width_m: 120.0
+area_height_m: 120.0
+sink_pos: [60.0, 60.0]
+uneven_traffic: true
